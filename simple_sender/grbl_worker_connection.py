@@ -368,6 +368,10 @@ class GrblWorkerConnectionMixin(GrblWorkerState):
             # Give GRBL time to reset (some boards reset on connection).
             time_mod.sleep(SERIAL_CONNECT_DELAY)
 
+            if rebased_recovery is None:
+                ser.write(b"\x18")
+                ser.flush()
+
             if not self._session_is_current(generation, ser):
                 raise SerialConnectionError("Connection attempt was superseded during startup.")
 

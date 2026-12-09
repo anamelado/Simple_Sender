@@ -41,7 +41,7 @@ from simple_sender.utils.constants import (
     JOG_PANEL_ALL_STOP_OFFSET_IN,
     JOG_PANEL_ALL_STOP_SIZE,
     JOG_STEP_XY_VALUES,
-    JOG_STEP_Z_VALUES,
+    # JOG_STEP_Z_VALUES,
 )
 
 logger = logging.getLogger(__name__)
@@ -208,7 +208,7 @@ def _match_unit_toggle_width(app) -> None:
     app.after(0, _sync_width)
 
 
-def _build_step_controls(app, align, z_jog_left_pad: int):
+def _build_step_controls(app, align: int):
     STEP_BAR_LENGTH = 144
 
     xy_steps = ttk.Frame(align)
@@ -265,81 +265,81 @@ def _build_step_controls(app, align, z_jog_left_pad: int):
     )
     app._xy_step_value_label.grid(row=1, column=2, sticky="n", pady=(2, 0))
 
-    z_steps = ttk.Frame(align)
-    z_steps.grid(row=4, column=9, padx=(z_jog_left_pad, 0), pady=(6, 0), sticky="new")
-    z_steps.grid_columnconfigure(2, weight=1, minsize=STEP_BAR_LENGTH)
-    app._z_step_values = list(JOG_STEP_Z_VALUES)
+    # z_steps = ttk.Frame(align)
+    # z_steps.grid(row=4, column=9, padx=(z_jog_left_pad, 0), pady=(6, 0), sticky="new")
+    # z_steps.grid_columnconfigure(2, weight=1, minsize=STEP_BAR_LENGTH)
+    # app._z_step_values = list(JOG_STEP_Z_VALUES)
 
-    def _z_step_index_for(value: float) -> int:
-        val = _coerce_step_value(value, app._z_step_values[0], "Invalid Z step value; falling back to default")
-        return _nearest_step_index(app._z_step_values, val)
+    # def _z_step_index_for(value: float) -> int:
+    #     val = _coerce_step_value(value, app._z_step_values[0], "Invalid Z step value; falling back to default")
+    #     return _nearest_step_index(app._z_step_values, val)
 
-    app._z_step_index = tk.IntVar(value=_z_step_index_for(app.step_z.get()))
+    # app._z_step_index = tk.IntVar(value=_z_step_index_for(app.step_z.get()))
 
-    def _step_z_delta(delta: int) -> None:
-        idx = int(app._z_step_index.get()) + delta
-        idx = max(0, min(len(app._z_step_values) - 1, idx))
-        app._set_step_z(app._z_step_values[idx])
+    # def _step_z_delta(delta: int) -> None:
+    #     idx = int(app._z_step_index.get()) + delta
+    #     idx = max(0, min(len(app._z_step_values) - 1, idx))
+    #     app._set_step_z(app._z_step_values[idx])
 
-    app._z_step_minus = ttk.Button(
-        z_steps,
-        text="-",
-        width=4,
-        command=lambda: _step_z_delta(-1),
-    )
-    app._z_step_minus.grid(row=0, column=1, sticky="nw")
-    apply_tooltip(app._z_step_minus, "Decrease Z step.")
+    # app._z_step_minus = ttk.Button(
+    #     z_steps,
+    #     text="-",
+    #     width=4,
+    #     command=lambda: _step_z_delta(-1),
+    # )
+    # app._z_step_minus.grid(row=0, column=1, sticky="nw")
+    # apply_tooltip(app._z_step_minus, "Decrease Z step.")
 
-    app._z_step_progress = ttk.Progressbar(
-        z_steps,
-        orient="horizontal",
-        mode="determinate",
-        maximum=max(len(app._z_step_values) - 1, 1),
-        variable=app._z_step_index,
-        length=STEP_BAR_LENGTH,
-    )
-    app._z_step_progress.grid(row=0, column=2, sticky="ew", padx=(6, 6))
+    # app._z_step_progress = ttk.Progressbar(
+    #     z_steps,
+    #     orient="horizontal",
+    #     mode="determinate",
+    #     maximum=max(len(app._z_step_values) - 1, 1),
+    #     variable=app._z_step_index,
+    #     length=STEP_BAR_LENGTH,
+    # )
+    # app._z_step_progress.grid(row=0, column=2, sticky="ew", padx=(6, 6))
 
-    app._z_step_plus = ttk.Button(
-        z_steps,
-        text="+",
-        width=4,
-        command=lambda: _step_z_delta(1),
-    )
-    app._z_step_plus.grid(row=0, column=3, sticky="ne")
-    apply_tooltip(app._z_step_plus, "Increase Z step.")
+    # app._z_step_plus = ttk.Button(
+    #     z_steps,
+    #     text="+",
+    #     width=4,
+    #     command=lambda: _step_z_delta(1),
+    # )
+    # app._z_step_plus.grid(row=0, column=3, sticky="ne")
+    # apply_tooltip(app._z_step_plus, "Increase Z step.")
 
-    initial_z_idx = int(app._z_step_index.get())
-    initial_z_idx = max(0, min(len(app._z_step_values) - 1, initial_z_idx))
-    app._z_step_value_label = ttk.Label(
-        z_steps,
-        text=f"{app._z_step_values[initial_z_idx]:g}",
-        width=6,
-        anchor="center",
-    )
-    app._z_step_value_label.grid(row=1, column=2, sticky="n", pady=(2, 0))
+    # initial_z_idx = int(app._z_step_index.get())
+    # initial_z_idx = max(0, min(len(app._z_step_values) - 1, initial_z_idx))
+    # app._z_step_value_label = ttk.Label(
+    #     z_steps,
+    #     text=f"{app._z_step_values[initial_z_idx]:g}",
+    #     width=6,
+    #     anchor="center",
+    # )
+    # app._z_step_value_label.grid(row=1, column=2, sticky="n", pady=(2, 0))
 
-    def _ensure_z_steps_width():
-        try:
-            req = int(z_steps.winfo_reqwidth())
-        except Exception as exc:
-            _log_suppressed("Failed reading requested width for Z step controls", exc)
-            return
-        if req > 0:
-            align.grid_columnconfigure(9, minsize=req)
-        try:
-            bbox = align.grid_bbox(9, 0)
-            col_width = int(bbox[2]) if bbox else 0
-        except Exception as exc:
-            _log_suppressed("Failed reading Z step column width", exc)
-            col_width = 0
-        if col_width > 0:
-            padx = max(0, (col_width - 48) // 2)
-            app.btn_jog_z_plus.grid_configure(padx=padx)
-            app.tool_reference_label.grid_configure(padx=padx)
-            app.btn_jog_z_minus.grid_configure(padx=padx)
+    # def _ensure_z_steps_width():
+    #     try:
+    #         req = int(z_steps.winfo_reqwidth())
+    #     except Exception as exc:
+    #         _log_suppressed("Failed reading requested width for Z step controls", exc)
+    #         return
+    #     if req > 0:
+    #         align.grid_columnconfigure(9, minsize=req)
+    #     try:
+    #         bbox = align.grid_bbox(9, 0)
+    #         col_width = int(bbox[2]) if bbox else 0
+    #     except Exception as exc:
+    #         _log_suppressed("Failed reading Z step column width", exc)
+    #         col_width = 0
+    #     if col_width > 0:
+    #         padx = max(0, (col_width - 48) // 2)
+    #         app.btn_jog_z_plus.grid_configure(padx=padx)
+    #         app.tool_reference_label.grid_configure(padx=padx)
+    #         app.btn_jog_z_minus.grid_configure(padx=padx)
 
-    app.after(0, _ensure_z_steps_width)
+    # app.after(0, _ensure_z_steps_width)
 
     def _ensure_xy_steps_width():
         try:
@@ -365,10 +365,10 @@ def _build_step_controls(app, align, z_jog_left_pad: int):
             app.btn_jog_y_minus.grid_configure(padx=pad)
 
     app.after(0, _ensure_xy_steps_width)
-    return xy_steps, z_steps
+    return xy_steps
 
 
-def _bind_jog_stop_position(app, align, z_steps) -> None:
+def _bind_jog_stop_position(app, align, xy_steps) -> None:
     def _position_jog_stop(_event=None):
         btn = getattr(app, "btn_jog_cancel", None)
         if btn is None:
@@ -382,17 +382,17 @@ def _bind_jog_stop_position(app, align, z_steps) -> None:
         gap = 48
         x = None
         try:
-            if z_steps.winfo_ismapped():
-                x = z_steps.winfo_rootx() + z_steps.winfo_width() + gap
+            if xy_steps.winfo_ismapped():
+                x = xy_steps.winfo_rootx() + xy_steps.winfo_width() + gap
         except Exception as exc:
-            _log_suppressed("Failed deriving jog stop X from Z steps", exc)
+            _log_suppressed("Failed deriving jog stop X from XY steps", exc)
             x = None
         if x is None:
             try:
-                if app.btn_jog_z_minus.winfo_ismapped():
-                    x = app.btn_jog_z_minus.winfo_rootx() + app.btn_jog_z_minus.winfo_width() + gap
+                if app.btn_jog_x_minus.winfo_ismapped():
+                    x = app.btn_jog_x_minus.winfo_rootx() + app.btn_jog_x_minus.winfo_width() + gap
             except Exception as exc:
-                _log_suppressed("Failed deriving jog stop X from Z- button", exc)
+                _log_suppressed("Failed deriving jog stop position", exc)
                 x = None
 
         if x is None:
@@ -470,8 +470,8 @@ def _configure_jog_grid_columns(align) -> None:
     align.grid_columnconfigure(6, weight=0)   # X+
     align.grid_columnconfigure(7, weight=0)   # JOG STOP
     align.grid_columnconfigure(8, weight=0)   # sep
-    align.grid_columnconfigure(9, weight=0)   # Z
-    align.grid_columnconfigure(10, weight=0)  # Z
+    # align.grid_columnconfigure(9, weight=0)   # Z
+    # align.grid_columnconfigure(10, weight=0)  # Z
     align.grid_columnconfigure(11, weight=1)  # spacer for right-aligning ALL STOP
     align.grid_columnconfigure(12, weight=0)  # ALL STOP
 
@@ -515,19 +515,19 @@ def _build_position_and_action_controls(app, align, *, open_mpos_target):
         action_cmd=lambda: open_mpos_target("Y"),
         action_kb_id="jog_mpos_y_to",
     )
-    app.btn_jog_mpos_z_to = app._dro_value_row(
-        align,
-        "Z",
-        app.mpos_z,
-        grid_info={"row": 3, "column": 0, "sticky": "ew", "pady": 2},
-        action_text="Jog to Z",
-        action_cmd=lambda: open_mpos_target("Z"),
-        action_kb_id="jog_mpos_z_to",
-    )
-    app._manual_controls.extend([app.btn_jog_mpos_x_to, app.btn_jog_mpos_y_to, app.btn_jog_mpos_z_to])
+    # app.btn_jog_mpos_z_to = app._dro_value_row(
+    #     align,
+    #     "Z",
+    #     app.mpos_z,
+    #     grid_info={"row": 3, "column": 0, "sticky": "ew", "pady": 2},
+    #     action_text="Jog to Z",
+    #     action_cmd=lambda: open_mpos_target("Z"),
+    #     action_kb_id="jog_mpos_z_to",
+    # )
+    app._manual_controls.extend([app.btn_jog_mpos_x_to, app.btn_jog_mpos_y_to])
     apply_tooltip(app.btn_jog_mpos_x_to, "Open keypad and jog X to an absolute machine coordinate.")
     apply_tooltip(app.btn_jog_mpos_y_to, "Open keypad and jog Y to an absolute machine coordinate.")
-    apply_tooltip(app.btn_jog_mpos_z_to, "Open keypad and jog Z to an absolute machine coordinate.")
+    # apply_tooltip(app.btn_jog_mpos_z_to, "Open keypad and jog Z to an absolute machine coordinate.")
     if not hasattr(app, "mpos_rpm"):
         app.mpos_rpm = tk.StringVar(master=align, value="0")
     app.btn_unit_toggle = app._dro_value_row(
@@ -566,14 +566,14 @@ def _build_position_and_action_controls(app, align, *, open_mpos_target):
         app.zero_y,
         grid_info={"row": 2, "column": 2, "sticky": "ew", "pady": 2},
     )
-    app.btn_zero_z = app._dro_row(
-        align,
-        "Z",
-        app.wpos_z,
-        app.zero_z,
-        grid_info={"row": 3, "column": 2, "sticky": "ew", "pady": 2},
-    )
-    app._manual_controls.extend([app.btn_zero_x, app.btn_zero_y, app.btn_zero_z])
+    # app.btn_zero_z = app._dro_row(
+    #     align,
+    #     "Z",
+    #     app.wpos_z,
+    #     app.zero_z,
+    #     grid_info={"row": 3, "column": 2, "sticky": "ew", "pady": 2},
+    # )
+    app._manual_controls.extend([app.btn_zero_x, app.btn_zero_y])
 
     btns = ttk.Frame(align)
     btns.grid(row=4, column=2, sticky="new", pady=(6, 0))
@@ -581,8 +581,8 @@ def _build_position_and_action_controls(app, align, *, open_mpos_target):
     set_kb_id(app.btn_goto_zero, "goto_zero")
     app.btn_goto_zero.pack(side="left", expand=True, fill="x")
     app._manual_controls.append(app.btn_goto_zero)
-    apply_tooltip(app.btn_goto_zero, "Rapid move to WCS X0 Y0 first, then Z0 (absolute mode).")
-    attach_log_gcode(app.btn_goto_zero, "G90 G0 X0 Y0; G0 Z0")
+    apply_tooltip(app.btn_goto_zero, "Rapid move to WCS X0 Y0.")
+    attach_log_gcode(app.btn_goto_zero, "G90 G0 X0 Y0")
     app.btn_zero_all = ttk.Button(btns, text="Zero All", command=app.zero_all)
     set_kb_id(app.btn_zero_all, "zero_all")
     app.btn_zero_all.pack(side="left", expand=True, fill="x", padx=(6, 0))
@@ -625,7 +625,7 @@ def _apply_separator_styles(app, sep_mpos, sep_wpos) -> str:
     return str(pad_bg or "")
 
 
-def _build_z_and_stop_controls(app, align, j, jog_cmd, pad_bg: str) -> int:
+def _build_z_and_stop_controls(app, align, pad_bg: str) -> int:
     def cancel_jog():
         try:
             stop_predict = getattr(app, "_stop_manual_jog_prediction", None)
@@ -648,35 +648,43 @@ def _build_z_and_stop_controls(app, align, j, jog_cmd, pad_bg: str) -> int:
         command=cancel_jog,
         bg=pad_bg,
     )
+    app.btn_jog_cancel.grid(
+        row=1,
+        column=9,
+        rowspan=3,
+        padx=(12, 8),
+        pady=2,
+        sticky="e"
+    )
     set_kb_id(app.btn_jog_cancel, "jog_stop")
     apply_tooltip(app.btn_jog_cancel, "Cancel an active jog ($J cancel).")
     attach_log_gcode(app.btn_jog_cancel, "RT 0x85")
 
-    z_jog_left_pad = 64
-    app.btn_jog_z_plus = ttk.Button(align, text="Z+", width=6, command=lambda: j(0, 0, app.step_z.get()))
-    set_kb_id(app.btn_jog_z_plus, "jog_z_plus")
-    app.btn_jog_z_plus.grid(row=1, column=9, padx=(z_jog_left_pad, 2), pady=2)
-    app.tool_reference_label = ttk.Label(
-        align,
-        textvariable=app.tool_reference_var,
-        width=18,
-        anchor="center",
-    )
-    app.tool_reference_label.grid(row=2, column=9, padx=(z_jog_left_pad, 2), pady=2)
-    apply_tooltip(app.tool_reference_label, "Tool reference height.")
-    app.btn_jog_z_minus = ttk.Button(align, text="Z-", width=6, command=lambda: j(0, 0, -app.step_z.get()))
-    set_kb_id(app.btn_jog_z_minus, "jog_z_minus")
-    app.btn_jog_z_minus.grid(row=3, column=9, padx=(z_jog_left_pad, 2), pady=2)
-    apply_tooltip(app.btn_jog_z_plus, "Jog +Z by the selected step.")
-    apply_tooltip(app.btn_jog_z_minus, "Jog -Z by the selected step.")
-    attach_log_gcode(app.btn_jog_z_plus, lambda: jog_cmd(0, 0, app.step_z.get()))
-    attach_log_gcode(app.btn_jog_z_minus, lambda: jog_cmd(0, 0, -app.step_z.get()))
+    # z_jog_left_pad = 64
+    # app.btn_jog_z_plus = ttk.Button(align, text="Z+", width=6, command=lambda: j(0, 0, app.step_z.get()))
+    # set_kb_id(app.btn_jog_z_plus, "jog_z_plus")
+    # app.btn_jog_z_plus.grid(row=1, column=9, padx=(z_jog_left_pad, 2), pady=2)
+    # app.tool_reference_label = ttk.Label(
+    #     align,
+    #     textvariable=app.tool_reference_var,
+    #     width=18,
+    #     anchor="center",
+    # )
+    # app.tool_reference_label.grid(row=2, column=9, padx=(z_jog_left_pad, 2), pady=2)
+    # apply_tooltip(app.tool_reference_label, "Tool reference height.")
+    # app.btn_jog_z_minus = ttk.Button(align, text="Z-", width=6, command=lambda: j(0, 0, -app.step_z.get()))
+    # set_kb_id(app.btn_jog_z_minus, "jog_z_minus")
+    # app.btn_jog_z_minus.grid(row=3, column=9, padx=(z_jog_left_pad, 2), pady=2)
+    # apply_tooltip(app.btn_jog_z_plus, "Jog +Z by the selected step.")
+    # apply_tooltip(app.btn_jog_z_minus, "Jog -Z by the selected step.")
+    # attach_log_gcode(app.btn_jog_z_plus, lambda: jog_cmd(0, 0, app.step_z.get()))
+    # attach_log_gcode(app.btn_jog_z_minus, lambda: jog_cmd(0, 0, -app.step_z.get()))
 
     all_stop_size = JOG_PANEL_ALL_STOP_SIZE
-    app._all_stop_offset_px = int(app.winfo_fpixels(f"{JOG_PANEL_ALL_STOP_OFFSET_IN}i"))
-    app._all_stop_slot = ttk.Frame(align, width=all_stop_size, height=all_stop_size)
-    app._all_stop_slot.grid(row=1, column=12, rowspan=3, padx=(6, 0), pady=2, sticky="ns")
-    app._all_stop_slot.grid_propagate(False)
+    # app._all_stop_offset_px = int(app.winfo_fpixels(f"{JOG_PANEL_ALL_STOP_OFFSET_IN}i"))
+    # app._all_stop_slot = ttk.Frame(align, width=all_stop_size, height=all_stop_size)
+    # app._all_stop_slot.grid(row=1, column=12, rowspan=3, padx=(6, 0), pady=2, sticky="ns")
+    # app._all_stop_slot.grid_propagate(False)
     app.btn_all_stop = StopSignButton(
         align,
         text="ALL\nSTOP",
@@ -686,12 +694,20 @@ def _build_z_and_stop_controls(app, align, j, jog_cmd, pad_bg: str) -> int:
         bg=pad_bg,
         size=all_stop_size,
     )
+    app.btn_all_stop.grid(
+        row=1,
+        column=10,
+        rowspan=3,
+        padx=(8, 12),
+        pady=2,
+        sticky="e"
+    )
     set_kb_id(app.btn_all_stop, "all_stop")
     apply_tooltip(app.btn_all_stop, "Immediate stop (behavior from App Settings).")
     attach_log_gcode(app.btn_all_stop, app._all_stop_gcode_label)
-    align.bind("<Configure>", app._position_all_stop_offset, add="+")
-    app.after(0, app._position_all_stop_offset)
-    return z_jog_left_pad
+    # align.bind("<Configure>", app._position_all_stop_offset, add="+")
+    # app.after(0, app._position_all_stop_offset)
+    # return z_jog_left_pad
 
 
 def build_jog_panel(app, parent):
@@ -746,7 +762,7 @@ def build_jog_panel(app, parent):
     def jog_cmd(dx, dy, dz):
         feed = _jog_feed_for_move(dx, dy, dz)
         gunit = "G21" if app.unit_mode.get() == "mm" else "G20"
-        return f"$J={gunit} G91 X{dx:.4f} Y{dy:.4f} Z{dz:.4f} F{feed:.1f}"
+        return f"$J={gunit} G91 X{dx:.4f} Y{dy:.4f} F{feed:.1f}"
 
     def _open_mpos_target(axis: str) -> None:
         axis_key = str(axis).upper()
@@ -782,27 +798,27 @@ def build_jog_panel(app, parent):
 
     _build_xy_jog_controls(app, align, j, jog_cmd)
     pad_bg = _apply_separator_styles(app, sep_mpos, sep_wpos)
-    z_jog_left_pad = _build_z_and_stop_controls(app, align, j, jog_cmd, pad_bg)
+    _build_z_and_stop_controls(app, align, pad_bg)
 
     app._manual_controls.extend([
         app.btn_jog_y_plus,
         app.btn_jog_x_minus,
         app.btn_jog_x_plus,
         app.btn_jog_y_minus,
-        app.btn_jog_z_plus,
-        app.btn_jog_z_minus,
+        # app.btn_jog_z_plus,
+        # app.btn_jog_z_minus,
     ])
     app._manual_controls.append(app.btn_jog_cancel)
     app._manual_controls.append(app.btn_all_stop)
 
-    xy_steps, z_steps = _build_step_controls(app, align, z_jog_left_pad)
-    _bind_jog_stop_position(app, align, z_steps)
+    xy_steps = _build_step_controls(app, align)
+    # _bind_jog_stop_position(app, align, xy_steps)
 
     app._manual_controls.extend([app._xy_step_minus, app._xy_step_plus])
-    app._manual_controls.extend([app._z_step_minus, app._z_step_plus])
-    app._offline_controls.update([app._xy_step_minus, app._xy_step_plus, app._z_step_minus, app._z_step_plus])
+    # app._manual_controls.extend([app._z_step_minus, app._z_step_plus])
+    app._offline_controls.update([app._xy_step_minus, app._xy_step_plus])
     app._set_step_xy(app.step_xy.get())
-    app._set_step_z(app.step_z.get())
+    # app._set_step_z(app.step_z.get())
 
     macro_row = ttk.Frame(align)
     macro_row.grid(row=5, column=0, columnspan=13, sticky="ew", pady=(6, 0))

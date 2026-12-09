@@ -234,26 +234,26 @@ def _confirm_zero_action(app, axes: str, command: str) -> bool:
 
 
 def refresh_zeroing_ui(app):
-    if not all(hasattr(app, attr) for attr in ("btn_zero_x", "btn_zero_y", "btn_zero_z", "btn_zero_all")):
+    if not all(hasattr(app, attr) for attr in ("btn_zero_x", "btn_zero_y", "btn_zero_all")):
         return
     persistent = _zeroing_persistent_enabled(app)
     if persistent:
         tip_x = "Zero the WCS X axis (G10 L20; uses active WCS)."
         tip_y = "Zero the WCS Y axis (G10 L20; uses active WCS)."
-        tip_z = "Zero the WCS Z axis (G10 L20; uses active WCS)."
+        # tip_z = "Zero the WCS Z axis (G10 L20; uses active WCS)."
         tip_all = "Zero all WCS axes (G10 L20; uses active WCS)."
     else:
         tip_x = "Zero the WCS X axis (G92 X0)."
         tip_y = "Zero the WCS Y axis (G92 Y0)."
-        tip_z = "Zero the WCS Z axis (G92 Z0)."
+        # tip_z = "Zero the WCS Z axis (G92 Z0)."
         tip_all = "Zero all WCS axes (G92 X0 Y0 Z0)."
     apply_tooltip(app.btn_zero_x, tip_x)
     apply_tooltip(app.btn_zero_y, tip_y)
-    apply_tooltip(app.btn_zero_z, tip_z)
+    # apply_tooltip(app.btn_zero_z, tip_z)
     apply_tooltip(app.btn_zero_all, tip_all)
     attach_log_gcode(app.btn_zero_x, lambda: zeroing_gcode(app, "X"))
     attach_log_gcode(app.btn_zero_y, lambda: zeroing_gcode(app, "Y"))
-    attach_log_gcode(app.btn_zero_z, lambda: zeroing_gcode(app, "Z"))
+    # attach_log_gcode(app.btn_zero_z, lambda: zeroing_gcode(app, "Z"))
     attach_log_gcode(app.btn_zero_all, lambda: zeroing_gcode(app, "XYZ"))
 
 
@@ -295,19 +295,19 @@ def zero_y(app):
         _refresh_status_after_zero(app)
 
 
-def zero_z(app):
-    if not app._require_grbl_connection():
-        return
-    cmd = zeroing_gcode(app, "Z")
-    if cmd:
-        if not _confirm_zero_action(app, "Z", cmd):
-            return
-        if not _send_zero_command(app, cmd):
-            return
-        _clear_zero_all_pending_latch(app)
-        _mark_zero_manual_activity(app)
-        _apply_local_wpos_zero(app, "Z")
-        _refresh_status_after_zero(app)
+# def zero_z(app):
+#     if not app._require_grbl_connection():
+#         return
+#     cmd = zeroing_gcode(app, "Z")
+#     if cmd:
+#         if not _confirm_zero_action(app, "Z", cmd):
+#             return
+#         if not _send_zero_command(app, cmd):
+#             return
+#         _clear_zero_all_pending_latch(app)
+#         _mark_zero_manual_activity(app)
+#         _apply_local_wpos_zero(app, "Z")
+#         _refresh_status_after_zero(app)
 
 
 def zero_all(app):
@@ -330,5 +330,5 @@ def goto_zero(app):
         return
     if not _send_zero_command(app, "G90 G0 X0 Y0"):
         return
-    _send_zero_command(app, "G0 Z0")
+    # _send_zero_command(app, "G0 Z0")
 

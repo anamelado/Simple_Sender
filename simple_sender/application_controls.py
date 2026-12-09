@@ -69,7 +69,7 @@ from simple_sender.ui.zeroing_actions import (
     zero_all,
     zero_x,
     zero_y,
-    zero_z,
+    # zero_z,
 )
 
 class ControlsMixin:
@@ -212,8 +212,8 @@ class ControlsMixin:
     def zero_y(self) -> None:
         zero_y(self)
 
-    def zero_z(self) -> None:
-        zero_z(self)
+    # def zero_z(self) -> None:
+    #     zero_z(self)
 
     def zero_all(self) -> None:
         zero_all(self)

@@ -450,14 +450,14 @@ def build_jogging_section(app, parent: ttk.Frame, row: int) -> int:
     ttk.Label(jog_xy_row, text="Units: mm/min (in/min when in inches mode)").pack(
         side="left", padx=(8, 0)
     )
-    _aligned_setting_label(jog_frame, text="Default jog feed (Z)").grid(
-        row=1, column=0, sticky="w", padx=(0, 10), pady=4
-    )
-    app.jog_feed_z_entry = ttk.Entry(jog_frame, textvariable=app.jog_feed_z, width=12)
-    app.jog_feed_z_entry.grid(row=1, column=1, sticky="w", pady=4)
-    attach_numeric_keypad(app.jog_feed_z_entry, allow_decimal=True)
-    app.jog_feed_z_entry.bind("<Return>", app._on_jog_feed_change_z)
-    app.jog_feed_z_entry.bind("<FocusOut>", app._on_jog_feed_change_z)
+    # _aligned_setting_label(jog_frame, text="Default jog feed (Z)").grid(
+    #     row=1, column=0, sticky="w", padx=(0, 10), pady=4
+    # )
+    # app.jog_feed_z_entry = ttk.Entry(jog_frame, textvariable=app.jog_feed_z, width=12)
+    # app.jog_feed_z_entry.grid(row=1, column=1, sticky="w", pady=4)
+    # attach_numeric_keypad(app.jog_feed_z_entry, allow_decimal=True)
+    # app.jog_feed_z_entry.bind("<Return>", app._on_jog_feed_change_z)
+    # app.jog_feed_z_entry.bind("<FocusOut>", app._on_jog_feed_change_z)
     ttk.Label(
         jog_frame,
         text="Used by the jog buttons. Enter positive values.",
@@ -468,10 +468,10 @@ def build_jogging_section(app, parent: ttk.Frame, row: int) -> int:
         app.jog_feed_xy_entry,
         "Default speed for X/Y jog buttons (mm/min when in metric, in/min when in inches).",
     )
-    apply_tooltip(
-        app.jog_feed_z_entry,
-        "Default speed for Z jog buttons (mm/min when in metric, in/min when in inches).",
-    )
+    # apply_tooltip(
+    #     app.jog_feed_z_entry,
+    #     "Default speed for Z jog buttons (mm/min when in metric, in/min when in inches).",
+    # )
     app.btn_safe_mode_profile = ttk.Button(
         jog_frame,
         text="Apply safe mode",

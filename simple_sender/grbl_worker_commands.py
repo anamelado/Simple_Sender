@@ -565,9 +565,12 @@ class GrblWorkerCommandMixin(GrblWorkerState):
         # Validate inputs
         feed = validate_feed_rate(feed)
         unit_mode = validate_unit_mode(unit_mode)
+
+        if dz != 0:
+            return False
         
         gunit = "G21" if unit_mode == "mm" else "G20"
-        cmd = f"$J={gunit} G91 X{dx:.4f} Y{dy:.4f} Z{dz:.4f} F{feed:.1f}"
+        cmd = f"$J={gunit} G91 X{dx:.4f} Y{dy:.4f} F{feed:.1f}"
         # Keep fast status polling active through the expected duration of this jog.
         try:
             travel = (
